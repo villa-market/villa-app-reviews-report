@@ -12,12 +12,13 @@
   }
   new MutationObserver(() => document.querySelector(".twb-launcher")?.setAttribute("aria-label", root.lang === "th" ? "ปรับหน้าตา" : "Customize appearance")).observe(root, { attributes: true, attributeFilter: ["lang"] })
   const device = matchMedia("(prefers-color-scheme: dark)")
-  let mode
+  let mode, own
   document.addEventListener("appearance:change", ({ detail }) => {
     const next = detail.options["mode.scheme"]
     if (next === mode) return
+    if (!mode) own = root.dataset.theme
     mode = next
-    const theme = next === "auto" ? (device.matches ? "dark" : "light") : next
+    const theme = !next ? own : next === "auto" ? (device.matches ? "dark" : "light") : next
     if (theme && theme !== root.dataset.theme) window.VillaDesk?.theme()
   })
   document.addEventListener("appearance:language", ({ detail: { code } }) => { if (code && code !== root.lang) window.VillaDesk?.language(code); window.AppearanceBar?.instance?.setLocale(code) })

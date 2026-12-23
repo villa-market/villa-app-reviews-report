@@ -93,7 +93,7 @@
     desk.innerHTML = `
     <aside class="rail">
       <a class="mark" href="${href("today")}" data-go="today"><img src="${new URL("app/mark.svg", ROOT)}" width="28" height="28" alt=""><span>${t("name")}</span></a>
-      <button class="find" type="button" data-do="search">${icon("search")}<span>${t("search")}</span><kbd>/</kbd></button>
+      <button class="find" type="button" data-do="search" aria-label="${t("search")}">${icon("search")}<span>${t("search")}</span><kbd>/</kbd></button>
       ${nav("nav")}
       <div class="data"><span>${t("newest")}</span><strong>${full(LAST)}, ${clock()}</strong>${age() > 1 ? `<em>${t("ago", { n: age() })}</em>` : ""}</div>
       <div class="set">${seg("lang", root.lang, [["en", "EN"], ["th", "ไทย"]])}<button class="ib" type="button" data-do="theme" aria-label="${t(dark ? "toLight" : "toDark")}">${icon(dark ? "sun" : "moon")}</button></div>
@@ -136,7 +136,7 @@
     const fresh = R.filter((r) => r.date >= FIRST), quiet = R.filter((r) => r.state === "none")
     $("#main").innerHTML = `
     <section class="lead"><div id="head">${headline()}</div>
-      <figure class="chart"><figcaption><span>${t("chart")}</span><span class="key"><i class="w"></i>${t("waiting")}<i class="a"></i>${t("answeredSince")}</span></figcaption><div id="plot"></div>
+      <figure class="chart"><figcaption><span>${t("chart")}</span><span class="key"><span><i class="w"></i>${t("waiting")}</span><span><i class="a"></i>${t("answeredSince")}</span><span><i class="r"></i>${t("removed")}</span></span></figcaption><div id="plot"></div>
       <div class="scrub"><button class="ib" type="button" data-do="play" aria-label="${t("play", { day: long(FIRST) })}">${icon("play")}</button><input id="day" type="range" min="0" max="${ALLDAYS.length - 1}" aria-label="${t("dayPick")}"></div></figure></section>
     <div class="two"><section id="waits"></section>
       <section class="fresh"><h2>${t("newVoices", { day: long(FIRST) })}</h2><p class="sum">${t("newSum", { n: fresh.length, good: fresh.filter((r) => r.stars > 3).length, bad: fresh.filter((r) => r.stars < 3).length })}</p>
@@ -221,7 +221,7 @@
     const held = document.activeElement?.dataset?.do, shop = SHOP[r.shop], b = BUG.get(bugOf(r)), did1 = !!S.done[r.id]
     $("#main").innerHTML = `<div class="desk3">
       <aside class="ql"><h2>${t("stepList")}</h2>${bar}<ol>${list.map((x) => `<li><button type="button" data-id="${x.id}" aria-current="${x === r}" class="${S.done[x.id] ? "done" : ""}"><span class="tick">${S.done[x.id] ? icon("check") : ""}</span><span class="who">${esc(x.by)}</span><span class="for">${t("days", { n: gap(x.date, LAST) })}</span><span class="say">${esc(x.body || x.title)}</span></button></li>`).join("")}</ol></aside>
-      <article class="said"><div class="ptop">${bar}<span><button class="ib" type="button" data-do="prev" aria-label="${t("prev")}">${icon("up")}</button><button class="ib" type="button" data-do="next" aria-label="${t("next")}">${icon("down")}</button></span></div>
+      <article class="said"><div class="ptop">${bar}<span><button class="ib" type="button" data-do="prev" aria-label="${t("prev")}"${at ? "" : " disabled"}>${icon("up")}</button><button class="ib" type="button" data-do="next" aria-label="${t("next")}"${at < list.length - 1 ? "" : " disabled"}>${icon("down")}</button></span></div>
         ${stars(r.stars)}${r.title ? `<h1>${esc(r.title)}</h1>` : ""}<blockquote class="${(r.body.length > 260) ? "long" : ""}">${esc(r.body)}</blockquote>
         <p class="sign">${esc(r.by)}<br><span>${full(r.date)}, ${shop.name}, ${r.land.map((c) => esc(land(c))).join(", ")}</span></p>
         ${b ? `<button type="button" class="names" data-bug="${b.number}"><span>${t("namesBug")}</span><strong>${esc(b.title[root.lang])}</strong><em>${t(statusOf(b))}</em></button>${others(r, b)}` : ""}</article>
@@ -328,7 +328,7 @@
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-csv],[data-do],[data-go],[data-seg],[data-day],[data-sort],[data-hit],[data-answer],[data-bug],[data-id],[data-open],[data-card]")
     if (e.target.matches("dialog")) return e.target.close()
-    if (!el || e.target.closest("select")) return
+    if (!el || e.target.closest("select,.twb")) return
     const d = el.dataset
     if (d.csv) csv(d.csv)
     else if (d.do) DO[d.do]()

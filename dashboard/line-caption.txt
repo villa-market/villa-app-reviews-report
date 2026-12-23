@@ -9,4 +9,4 @@ Draft:
 
 When pasted, reply here: done — Orientix
 
-Board: https://villa-market.github.io/villa-app-reviews-report/board/
+Board: https://villa-review-board.tenxor.sh/board/
