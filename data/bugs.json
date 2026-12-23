@@ -1,0 +1,23 @@
+{
+  "read_on": "2026-12-23",
+  "bugs": [
+    {"number": 1, "shops": ["iOS", "Android"], "github": "closed", "closed": "2026-09-03",
+     "title": {"en": "Stuck on the first screen", "th": "แอปค้างที่หน้าแรก"},
+     "symptom": {"en": "The app stays on its opening screen after an install or an update. The shopper never reaches the shop.", "th": "แอปค้างอยู่ที่หน้าเปิดหลังติดตั้งหรืออัปเดต ลูกค้าเข้าไปซื้อของไม่ได้"}},
+    {"number": 2, "shops": ["Android"], "github": "open",
+     "title": {"en": "Refuses phones with Developer Options", "th": "ไม่ยอมเปิดเมื่อใช้โหมดนักพัฒนา"},
+     "symptom": {"en": "The app will not open while Developer Options are switched on. Shoppers say that Thai bank apps allow it.", "th": "แอปไม่ยอมเปิดเมื่อเปิดโหมดนักพัฒนาไว้ ลูกค้าบอกว่าแอปธนาคารไทยใช้ได้ตามปกติ"}},
+    {"number": 3, "shops": ["iOS", "Android"], "github": "open",
+     "title": {"en": "Codes and passwords do not arrive", "th": "ไม่ได้รับรหัส OTP หรือรหัสผ่าน"},
+     "symptom": {"en": "The code by SMS or email never comes. Sign-up, sign-in and a new password all stop there.", "th": "ไม่ได้รับรหัสทาง SMS หรืออีเมล จึงสมัคร เข้าสู่ระบบ หรือตั้งรหัสผ่านใหม่ไม่ได้"}},
+    {"number": 4, "shops": ["iOS", "Android"], "github": "open",
+     "title": {"en": "Wrong branch, wrong stock", "th": "สาขาไม่ตรง ของหมดไม่จริง"},
+     "symptom": {"en": "The app forces the nearest branch at checkout, empties the cart and shows items as sold out.", "th": "แอปบังคับให้ใช้สาขาใกล้ที่สุดตอนชำระเงิน ของในตะกร้าหาย และแสดงว่าสินค้าหมด"}},
+    {"number": 5, "shops": ["iOS", "Android"], "github": "open",
+     "title": {"en": "Payment hangs, cards are not saved", "th": "ชำระเงินค้าง บัตรไม่ถูกบันทึก"},
+     "symptom": {"en": "The app keeps showing “processing payment” after the money has gone. Card details are never kept.", "th": "แอปยังขึ้นว่า “processing payment” ทั้งที่จ่ายเงินแล้ว และไม่บันทึกข้อมูลบัตร"}}
+  ],
+  "sorted_by_hand": {
+    "b5ddca46": 2, "da158192": 1, "f217b018": 4, "1dbabfc5": 4, "62784918": 1, "13616278": 0, "13239634": 0, "25b59108": 0, "157668be": 0, "10637520": 0
+  }
+}

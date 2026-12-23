@@ -1,27 +1,31 @@
-# Villa Market app reviews report
+# Villa review desk
 
-Public site for Villa Market shopper-app review pulse and engineering bug follow-up.
+Which Villa Market app reviews wait for an answer, which bugs are behind them, and whether it is getting better.
+**https://villa-review-board.tenxor.sh**
 
-## Live URLs
+| Address | View |
+|---|---|
+| `/` and `/dashboard/` | Today: what waits, the days since 1 September, all reviews, the daily files |
+| `/dashboard/bugs.html` | Bugs: reviews sorted under five bugs |
+| `/board/` | Replies: one review and its drafted reply at a time |
+| `/dashboard/need-reply-<day>.csv`, `.json` | The daily lists, unchanged |
 
-- **Bug follow-up board:** https://villa-review-board.tenxor.sh/dashboard/bugs.html
-- **Engineering pulse:** https://villa-review-board.tenxor.sh/dashboard/
-- **Public report (root):** https://villa-review-board.tenxor.sh/
-- **Need-reply CSV (1 Sep 2026):** https://villa-review-board.tenxor.sh/dashboard/need-reply-2026-09-01.csv
+## Daily refresh
 
-## GitHub Fix issues (1 Sep 2026)
+1. Write the new reviews to `data/reviews.json` and `board/data/reviews.json`, as before.
+2. `python3 tools/build.py --out /tmp/villa-review-desk` counts everything, adds the day to `data/history.json`, writes `data/desk.json` and the four pages, and prints each number that does not add up. Commit what changed.
+3. On m128: `python3 -B ~/ai/scripts/demo-site/demo_site.py update villa-review-board /tmp/villa-review-desk`
 
-- [#1 Splash / first-screen hang](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/1)
-- [#2 Android Developer Options](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/2)
-- [#3 OTP / login](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/3)
-- [#4 Forced store / OOS](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/4)
-- [#5 Checkout / cards](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/5)
-- [#6 Tracking](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/6)
+Do not edit `index.html`, `board/index.html`, `dashboard/index.html` or `dashboard/bugs.html`: they are built from `tools/shell.html`.
+A push alone shows on no page a visitor opens. The github.io addresses forward to the address above.
 
-Repo: `thanakijwanavit/villa-app-reviews-report` · branch `main`
+## Files
 
-## Publish
+- `app/`: the desk (`app.js`, `app.css`, `words.js` with all English and Thai text), fonts, mark
+- `data/bugs.json`: the five bugs, their state on GitHub with the day it was read, and single reviews sorted by hand
+- `data/history.json`: who waited on each day. `tools/history.py` made it once from the daily files and the git history
+- `appearance/`: the appearance control
+- `docs/design-book/README.md`: design direction
 
-On m128, in this folder: `python3 -B ~/ai/scripts/demo-site/demo_site.py update villa-review-board .` The github.io
-addresses forward there (one line in the head of each page), so a refresh that is only pushed here shows on no page
-a visitor opens.
+What people mark, move or write on the desk stays in their own browser. The desk sends nothing.
+Bugs on GitHub: [#1 to #5](https://github.com/villa-market/villa-app-reviews-report/issues).
