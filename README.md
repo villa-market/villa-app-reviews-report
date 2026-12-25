@@ -22,6 +22,6 @@ Repo: `thanakijwanavit/villa-app-reviews-report` · branch `main`
 
 ## Publish
 
-On m128, in this folder: `python3 -B ~/ai/scripts/demo-site/demo_site.py update villa-review-board .` The github.io
+Publish updates to `https://villa-review-board.tenxor.sh/` using the demo-site publish workflow. The github.io
 addresses forward there (one line in the head of each page), so a refresh that is only pushed here shows on no page
 a visitor opens.
