@@ -14,7 +14,7 @@ Which Villa Market app reviews wait for an answer, which bugs are behind them, a
 
 1. Write the new reviews to `data/reviews.json` and `board/data/reviews.json`, as before.
 2. `python3 tools/build.py --out /tmp/villa-review-desk` counts everything, adds the day to `data/history.json`, writes `data/desk.json` and the four pages, and prints each number that does not add up. Commit what changed.
-3. On m128: `python3 -B ~/ai/scripts/demo-site/demo_site.py update villa-review-board /tmp/villa-review-desk`
+3. Publish `/tmp/villa-review-desk` to `https://villa-review-board.tenxor.sh/` using the demo-site publish workflow.
 
 Do not edit `index.html`, `board/index.html`, `dashboard/index.html` or `dashboard/bugs.html`: they are built from `tools/shell.html`.
 A push alone shows on no page a visitor opens. The github.io addresses forward to the address above.
