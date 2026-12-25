@@ -1,13 +1,13 @@
 # Villa Market app reviews report
 
-Public GitHub Pages site for Villa Market shopper-app review pulse and engineering bug follow-up.
+Public site for Villa Market shopper-app review pulse and engineering bug follow-up.
 
 ## Live URLs
 
-- **Bug follow-up board:** https://thanakijwanavit.github.io/villa-app-reviews-report/dashboard/bugs.html
-- **Engineering pulse:** https://thanakijwanavit.github.io/villa-app-reviews-report/dashboard/
-- **Public report (root):** https://thanakijwanavit.github.io/villa-app-reviews-report/
-- **Need-reply CSV (1 Sep 2026):** https://thanakijwanavit.github.io/villa-app-reviews-report/dashboard/need-reply-2026-09-01.csv
+- **Bug follow-up board:** https://villa-review-board.tenxor.sh/dashboard/bugs.html
+- **Engineering pulse:** https://villa-review-board.tenxor.sh/dashboard/
+- **Public report (root):** https://villa-review-board.tenxor.sh/
+- **Need-reply CSV (1 Sep 2026):** https://villa-review-board.tenxor.sh/dashboard/need-reply-2026-09-01.csv
 
 ## GitHub Fix issues (1 Sep 2026)
 
@@ -18,4 +18,10 @@ Public GitHub Pages site for Villa Market shopper-app review pulse and engineeri
 - [#5 Checkout / cards](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/5)
 - [#6 Tracking](https://github.com/thanakijwanavit/villa-app-reviews-report/issues/6)
 
-Repo: `thanakijwanavit/villa-app-reviews-report` · branch `main` · Pages base `https://thanakijwanavit.github.io/villa-app-reviews-report/`
+Repo: `thanakijwanavit/villa-app-reviews-report` · branch `main`
+
+## Publish
+
+Publish updates to `https://villa-review-board.tenxor.sh/` using the demo-site publish workflow. The github.io
+addresses forward there (one line in the head of each page), so a refresh that is only pushed here shows on no page
+a visitor opens.
